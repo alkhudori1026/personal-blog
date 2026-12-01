@@ -17,7 +17,6 @@ export async function createPost(
 ): Promise<PostFormState> {
   const supabase = await createClient();
 
-  // Memastikan pengguna masih terautentikasi sebelum melakukan penulisan ke database
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -40,7 +39,6 @@ export async function createPost(
     return { error: "Judul, topik, dan isi artikel wajib diisi." };
   }
 
-  // Gunakan slug kustom jika diisi, atau buat otomatis dari judul
   const slug = generateSlug(rawSlug || title);
 
   if (!slug) {
@@ -67,7 +65,6 @@ export async function createPost(
   const { error } = await supabase.from("posts").insert(newPost);
 
   if (error) {
-    // Kode '23505' adalah kode standar PostgreSQL untuk pelanggaran aturan UNIQUE
     if (error.code === "23505") {
       return {
         error: `Alamat URL "/blog/${slug}" sudah dipakai artikel lain. Silakan ubah judul atau isi slug kustom.`,
@@ -77,8 +74,65 @@ export async function createPost(
     return { error: `Gagal menyimpan artikel: ${error.message}` };
   }
 
-  // Membersihkan cache halaman publik dan admin agar artikel terbaru langsung muncul
+  revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath("/admin");
   redirect("/admin");
+}
+
+// Mengubah status artikel antara Terbit dan Draf langsung dari dasbor
+export async function togglePublishPost(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  const id = String(formData.get("id") ?? "");
+  const currentlyPublished = formData.get("is_published") === "true";
+
+  if (!id) {
+    return;
+  }
+
+  const nextPublishedState = !currentlyPublished;
+
+  await supabase
+    .from("posts")
+    .update({
+      is_published: nextPublishedState,
+      published_at: nextPublishedState ? new Date().toISOString() : null,
+    })
+    .eq("id", id);
+
+  revalidatePath("/");
+  revalidatePath("/blog");
+  revalidatePath("/admin");
+}
+
+// Menghapus artikel secara permanen dari database
+export async function deletePost(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  const id = String(formData.get("id") ?? "");
+
+  if (!id) {
+    return;
+  }
+
+  await supabase.from("posts").delete().eq("id", id);
+
+  revalidatePath("/");
+  revalidatePath("/blog");
+  revalidatePath("/admin");
 }

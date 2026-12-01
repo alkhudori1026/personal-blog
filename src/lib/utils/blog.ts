@@ -25,3 +25,16 @@ export function calculateReadingTime(content: string): number {
 
   return Math.max(1, minutes);
 }
+
+// Memformat string tanggal ISO menjadi format tanggal Indonesia yang mudah dibaca
+export function formatDateIndonesian(dateString: string | null): string {
+  if (!dateString) {
+    return "Belum terbit";
+  }
+
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(dateString));
+}
