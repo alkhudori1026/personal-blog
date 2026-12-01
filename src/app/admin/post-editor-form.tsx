@@ -2,7 +2,9 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { createPost, type PostFormState } from "../actions";
+import { createPost, updatePost, type PostFormState } from "./actions";
+import { MarkdownGuideButton } from "./markdown-guide-button";
+import type { Post } from "@/types/blog";
 
 const initialState: PostFormState = {
   error: null,
@@ -17,14 +19,24 @@ const SUGGESTED_TOPICS = [
   "experience",
 ];
 
-export function PostEditorForm() {
+interface PostEditorFormProps {
+  initialPost?: Post;
+}
+
+// Formulir editor bersama untuk membuat artikel baru maupun menyunting artikel lama
+export function PostEditorForm({ initialPost }: PostEditorFormProps) {
+  const isEditing = Boolean(initialPost);
+  const actionHandler = isEditing ? updatePost : createPost;
   const [state, formAction, isPending] = useActionState(
-    createPost,
+    actionHandler,
     initialState,
   );
 
   return (
     <form action={formAction} className="space-y-6">
+      {/* Menyertakan ID artikel secara tersembunyi saat berada dalam mode sunting */}
+      {initialPost && <input type="hidden" name="id" value={initialPost.id} />}
+
       {state.error && (
         <p
           role="alert"
@@ -44,6 +56,7 @@ export function PostEditorForm() {
           name="title"
           type="text"
           required
+          defaultValue={initialPost?.title ?? ""}
           placeholder="Contoh: Merancang Skema Database Tanpa Over-Engineering"
           className="w-full border border-neutral-300 bg-transparent px-3 py-2 text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-700 dark:focus-visible:outline-neutral-100"
         />
@@ -60,6 +73,7 @@ export function PostEditorForm() {
           type="text"
           list="topic-suggestions"
           required
+          defaultValue={initialPost?.topic ?? ""}
           placeholder="Pilih atau ketik topik baru (misal: coding)"
           className="w-full border border-neutral-300 bg-transparent px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-700 dark:focus-visible:outline-neutral-100"
         />
@@ -70,28 +84,35 @@ export function PostEditorForm() {
         </datalist>
       </div>
 
-      {/* Kanvas Konten Markdown */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
+      {/* Kanvas Konten Markdown + Tombol Panduan Layouting */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <label htmlFor="content" className="block text-sm font-medium">
             Isi Tulisan (Markdown)
           </label>
-          <span className="text-xs text-neutral-500">
-            Mendukung format # Heading, **tebal**, *miring*, dan blok kode
-          </span>
+          <MarkdownGuideButton />
         </div>
+
         <textarea
           id="content"
           name="content"
           required
-          rows={16}
+          rows={18}
+          defaultValue={initialPost?.content ?? ""}
           placeholder="Mulai tuangkan pikiranmu di sini..."
           className="w-full resize-y border border-neutral-300 bg-transparent p-3 font-mono text-sm leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-700 dark:focus-visible:outline-neutral-100"
         />
       </div>
 
-      {/* Pengaturan Lanjutan (Slug, Ringkasan SEO, Gambar Sampul) */}
-      <details className="border border-neutral-200 p-4 dark:border-neutral-800">
+      {/* Pengaturan Lanjutan (terbuka otomatis saat edit jika salah satu field sudah terisi) */}
+      <details
+        open={Boolean(
+          initialPost?.excerpt ||
+          initialPost?.cover_image_url ||
+          initialPost?.slug,
+        )}
+        className="border border-neutral-200 p-4 dark:border-neutral-800"
+      >
         <summary className="cursor-pointer text-sm font-medium select-none">
           Pengaturan Tambahan &amp; SEO (Opsional)
         </summary>
@@ -105,6 +126,7 @@ export function PostEditorForm() {
               id="slug"
               name="slug"
               type="text"
+              defaultValue={initialPost?.slug ?? ""}
               placeholder="Kosongkan untuk membuat otomatis dari judul"
               className="w-full border border-neutral-300 bg-transparent px-3 py-2 font-mono text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-700 dark:focus-visible:outline-neutral-100"
             />
@@ -118,6 +140,7 @@ export function PostEditorForm() {
               id="excerpt"
               name="excerpt"
               rows={2}
+              defaultValue={initialPost?.excerpt ?? ""}
               placeholder="1–2 kalimat pengantar untuk cuplikan daftar artikel dan mesin pencari Google"
               className="w-full border border-neutral-300 bg-transparent px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-700 dark:focus-visible:outline-neutral-100"
             />
@@ -134,6 +157,7 @@ export function PostEditorForm() {
               id="cover_image_url"
               name="cover_image_url"
               type="url"
+              defaultValue={initialPost?.cover_image_url ?? ""}
               placeholder="https://..."
               className="w-full border border-neutral-300 bg-transparent px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-700 dark:focus-visible:outline-neutral-100"
             />
@@ -158,7 +182,7 @@ export function PostEditorForm() {
             disabled={isPending}
             className="cursor-pointer border border-neutral-300 px-4 py-2 text-sm font-medium transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
           >
-            {isPending ? "Menyimpan..." : "Simpan Draf"}
+            {isPending ? "Menyimpan..." : "Simpan sebagai Draf"}
           </button>
 
           <button
@@ -168,7 +192,11 @@ export function PostEditorForm() {
             disabled={isPending}
             className="cursor-pointer border border-neutral-900 bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
           >
-            {isPending ? "Menerbitkan..." : "Terbitkan Sekarang"}
+            {isPending
+              ? "Memproses..."
+              : isEditing
+                ? "Simpan Perubahan & Terbitkan"
+                : "Terbitkan Sekarang"}
           </button>
         </div>
       </div>

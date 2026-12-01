@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { PostEditorForm } from "./post-editor-form";
+import { PostEditorForm } from "../post-editor-form";
 
 export const metadata: Metadata = {
   title: "Tulis Artikel Baru | Dasbor Penulis",

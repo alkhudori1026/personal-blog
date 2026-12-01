@@ -194,6 +194,13 @@ export default async function AdminPage() {
 
                 {/* Tombol Aksi Per Baris */}
                 <div className="flex shrink-0 items-center gap-3">
+                  <Link
+                    href={`/admin/edit/${post.id}`}
+                    className="text-xs font-medium text-neutral-900 underline-offset-4 hover:underline dark:text-neutral-100"
+                  >
+                    Edit
+                  </Link>
+
                   {post.is_published && (
                     <Link
                       href={`/blog/${post.slug}`}
