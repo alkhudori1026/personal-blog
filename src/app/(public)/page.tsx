@@ -32,7 +32,7 @@ export default async function HomePage() {
       {/* Pengantar singkat bergaya Bear Blog */}
       <section className="space-y-4 leading-relaxed text-neutral-700 dark:text-neutral-300">
         <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-          Halo, saya Anais.
+          Halo, aku Anais.
         </h1>
         <p>
           Aku adalah santri SMA yang baru lulus—tahun 2026—dari pesantren
@@ -51,9 +51,9 @@ export default async function HomePage() {
           keseharianku.
         </p>
         <p>
-          Di sisi lain, aku menulis di sini untuk melatih keterampilan menulis
-          yang kumiliki, mengasah kerangka berpikir, dan mendokumentasikan
-          perjalanan hidupku.
+          Di sisi lain, aku menulis di sini juga untuk melatih keterampilan
+          menulis yang kumiliki, mengasah kerangka berpikir, dan
+          mendokumentasikan perjalanan hidupku.
         </p>
       </section>
 
