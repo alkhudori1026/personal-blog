@@ -36,13 +36,13 @@ export default async function HomePage() {
         </h1>
         <p>
           Aku adalah santri SMA yang baru lulus—tahun 2026—dari pesantren
-          Hidayatunnajah. Aku sedang menjalani program pengabdian mengajar di
-          sekolah SD dekat rumah.
+          Hidayatunnajah. Aku sedang menjalani program pengabdian mengajar di SD
+          dekat rumah.
         </p>
         <p>
           Program pengabdian merupakan tahap pendidikan dari pesantren. Program
-          ini tidak wajib, tetapi aku mengambil program ini karena aku gagal
-          saat ujian masuk sekolah kedinasan tahun 2026.
+          ini tidak wajib, tetapi aku mengambil program ini karena aku tidak
+          lulus saat tes masuk sekolah kedinasan kemarin.
         </p>
         <p>
           Di sela-sela kegiatan pengabdian, aku membuat blog ini menggunakan
