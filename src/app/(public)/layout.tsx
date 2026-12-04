@@ -16,7 +16,7 @@ export default function PublicLayout({
             href="/"
             className="text-lg font-bold tracking-tight hover:opacity-80"
           >
-            Anais
+            Anais's Personal Blog
           </Link>
 
           <nav

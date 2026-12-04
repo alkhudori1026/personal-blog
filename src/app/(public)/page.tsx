@@ -5,7 +5,7 @@ import { formatDateIndonesian } from "@/lib/utils/blog";
 import type { PostSummary } from "@/types/blog";
 
 export const metadata: Metadata = {
-  title: "Anais — Catatan & Tulisan Pribadi",
+  title: "Anais's Personal Blog",
   description:
     "Kumpulan catatan seputar rekayasa perangkat lunak, produktivitas, pola pikir, dan hal-hal yang sedang dipelajari.",
 };
@@ -35,13 +35,25 @@ export default async function HomePage() {
           Halo, saya Anais.
         </h1>
         <p>
-          Ini adalah ruang catatan pribadi tempat saya mengurai pikiran tentang
-          pengembangan web, sistem kerja, buku yang dibaca, dan proses belajar
-          sehari-hari.
+          Aku adalah santri SMA yang baru lulus—tahun 2026—dari pesantren
+          Hidayatunnajah. Aku sedang menjalani program pengabdian mengajar di
+          sekolah SD dekat rumah.
         </p>
         <p>
-          Semua tulisan di sini disusun tanpa algoritma, tanpa iklan, dan tanpa
-          pelacakan—hanya teks yang jujur dan terstruktur.
+          Program pengabdian merupakan tahap pendidikan dari pesantren. Program
+          ini tidak wajib, tetapi aku mengambil program ini karena aku gagal
+          saat ujian masuk sekolah kedinasan tahun 2026.
+        </p>
+        <p>
+          Di sela-sela kegiatan pengabdian, aku membuat blog ini menggunakan
+          sedikit keterampilan <i>coding</i>-ku dan bantuan dari AI. Aku membuat
+          blog ini untuk berbagi pengalaman, pikiran, sudut pandang, dan cerita
+          keseharianku.
+        </p>
+        <p>
+          Di sisi lain, aku menulis di sini untuk melatih keterampilan menulis
+          yang kumiliki, mengasah kerangka berpikir, dan mendokumentasikan
+          perjalanan hidupku.
         </p>
       </section>
 
